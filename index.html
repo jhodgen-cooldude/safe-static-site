@@ -3,77 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="A simple, independent blog for notes, ideas, and updates.">
-  <title>Fieldnotes — Notes &amp; ideas</title>
-  <style>
-    :root { color-scheme: light; font-family: Georgia, 'Times New Roman', serif; background: #f7f5ef; color: #242820; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-    .wrap { width: min(100% - 2.5rem, 940px); margin-inline: auto; }
-    header { border-bottom: 1px solid #dcd9cf; }
-    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
-    nav { display: flex; gap: 1.25rem; font: 500 .9rem system-ui, sans-serif; }
-    nav a { text-decoration: none; }
-    nav a:hover, a:hover { color: #61704e; }
-    .intro { padding: clamp(3rem, 8vw, 6rem) 0 3rem; max-width: 700px; }
-    .eyebrow { color: #687354; text-transform: uppercase; letter-spacing: .14em; font: 700 .72rem system-ui, sans-serif; }
-    h1 { margin: .7rem 0 1rem; font-size: clamp(2.6rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; font-weight: 500; }
-    .intro p { max-width: 570px; color: #5d6158; font-size: 1.16rem; line-height: 1.7; }
-    .content { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: clamp(2rem, 6vw, 5rem); padding: 2rem 0 5rem; border-top: 1px solid #dcd9cf; }
-    h2 { margin: 0 0 1.25rem; font-size: 1.1rem; font-weight: 500; }
-    .post { padding: 1.25rem 0 1.5rem; border-top: 1px solid #dcd9cf; }
-    .post:first-of-type { border-top: 0; padding-top: 0; }
-    .post time, .post-label { color: #687354; text-transform: uppercase; letter-spacing: .1em; font: 700 .69rem system-ui, sans-serif; }
-    .post h3 { margin: .5rem 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; font-weight: 500; }
-    .post p { margin: 0; color: #5d6158; font-size: 1rem; line-height: 1.65; }
-    aside { padding-left: 1.5rem; border-left: 1px solid #dcd9cf; }
-    aside p { color: #5d6158; font-size: .97rem; line-height: 1.7; }
-    .note { margin-top: 1.5rem; padding: 1rem; background: #eeece4; color: #5d6158; font: .85rem/1.6 system-ui, sans-serif; }
-    footer { border-top: 1px solid #dcd9cf; padding: 1.4rem 0 2.2rem; color: #77796f; font: .8rem system-ui, sans-serif; }
-    @media (max-width: 640px) { .content { grid-template-columns: 1fr; } aside { padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid #dcd9cf; } .topbar { align-items: flex-start; flex-direction: column; justify-content: center; padding: 1rem 0; } }
-  </style>
+  <meta name="description" content="Discover games by genre in this independent gaming catalog.">
+  <title>Playfield — Find your next game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="games.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap topbar">
-      <a class="brand" href="#home">Fieldnotes</a>
-      <nav aria-label="Main navigation">
-        <a href="#writing">Writing</a>
-        <a href="#about">About</a>
-      </nav>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Playfield home"><span class="brand-mark" aria-hidden="true">P</span> PLAYFIELD</a>
+    <nav aria-label="Main navigation"><a href="#catalog">Discover</a><a href="#about">About</a></nav>
   </header>
-  <main id="home" class="wrap">
-    <section class="intro" aria-labelledby="page-title">
-      <div class="eyebrow">A small independent blog</div>
-      <h1 id="page-title">Notes from along the way.</h1>
-      <p>A home for thoughts, discoveries, and works in progress. Pull up a chair and stay a while.</p>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">A small independent game directory</p>
+        <h1>Find your next<br><span>favorite game.</span></h1>
+        <p class="lede">Browse a handpicked starter catalog by genre. No accounts, downloads, tracking, or third-party embeds.</p>
+        <a class="primary-link" href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">PLAY<br>MORE</div><span class="pixel pixel-one"></span><span class="pixel pixel-two"></span></div>
     </section>
-    <div class="content">
-      <section id="writing" aria-labelledby="writing-title">
-        <h2 id="writing-title">Recent writing</h2>
-        <article class="post">
-          <span class="post-label">First note</span>
-          <h3>Making room for the things that matter</h3>
-          <p>This is where your latest post begins. Share an idea, a project update, or something you have been thinking about lately.</p>
-        </article>
-        <article class="post">
-          <span class="post-label">From the notebook</span>
-          <h3>A place to collect small observations</h3>
-          <p>Use this space for short reflections and links worth keeping. Add your own writing whenever you are ready.</p>
-        </article>
-      </section>
-      <aside id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About this journal</h2>
-        <p>Fieldnotes is a personal corner of the web for sharing ideas and keeping a record of what you are learning.</p>
-        <div class="note">Built as plain static HTML and CSS. No scripts, trackers, downloads, or third-party embeds.</div>
-      </aside>
-    </div>
+    <section id="catalog" class="catalog wrap" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow">The collection</p><h2 id="catalog-title">Game catalog</h2></div><p id="result-count" class="result-count" aria-live="polite"></p></div>
+      <label class="search-label" for="game-search">Search titles and descriptions</label>
+      <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Try “space” or “puzzle”" autocomplete="off"></div>
+      <div class="filters" role="group" aria-label="Filter by genre">
+        <button class="filter active" type="button" data-category="all" aria-pressed="true">All games</button>
+        <button class="filter" type="button" data-category="arcade" aria-pressed="false">Arcade</button>
+        <button class="filter" type="button" data-category="puzzle" aria-pressed="false">Puzzle</button>
+        <button class="filter" type="button" data-category="adventure" aria-pressed="false">Adventure</button>
+        <button class="filter" type="button" data-category="strategy" aria-pressed="false">Strategy</button>
+      </div>
+      <div id="game-grid" class="game-grid">
+        <article class="game-card" data-category="arcade"><div class="card-art art-coral" aria-hidden="true"><span>01</span><div class="art-shape">✦</div></div><div class="card-body"><p class="card-category">Arcade</p><h3>Orbit Runner</h3><p>Dodge the debris field and chart a course through the stars.</p></div></article>
+        <article class="game-card" data-category="puzzle"><div class="card-art art-lime" aria-hidden="true"><span>02</span><div class="art-shape">▦</div></div><div class="card-body"><p class="card-category">Puzzle</p><h3>Pattern Grove</h3><p>Connect shifting tiles and uncover a calm, clever path.</p></div></article>
+        <article class="game-card" data-category="adventure"><div class="card-art art-violet" aria-hidden="true"><span>03</span><div class="art-shape">⌁</div></div><div class="card-body"><p class="card-category">Adventure</p><h3>Lantern Trail</h3><p>Explore a quiet forest and follow the lights between its hidden places.</p></div></article>
+        <article class="game-card" data-category="strategy"><div class="card-art art-blue" aria-hidden="true"><span>04</span><div class="art-shape">⬡</div></div><div class="card-body"><p class="card-category">Strategy</p><h3>Cloud Kingdoms</h3><p>Build a tiny floating realm, one thoughtful move at a time.</p></div></article>
+        <article class="game-card" data-category="arcade"><div class="card-art art-yellow" aria-hidden="true"><span>05</span><div class="art-shape">➤</div></div><div class="card-body"><p class="card-category">Arcade</p><h3>Neon Switchback</h3><p>Take on a fast reflex run through a maze of bright turns.</p></div></article>
+        <article class="game-card" data-category="puzzle"><div class="card-art art-mint" aria-hidden="true"><span>06</span><div class="art-shape">◈</div></div><div class="card-body"><p class="card-category">Puzzle</p><h3>Echo Chambers</h3><p>Use sound, sequence, and a little lateral thinking to solve each room.</p></div></article>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No games match that search. Try another title or genre.</p>
+    </section>
+    <section id="about" class="about"><div class="wrap about-inner"><div><p class="eyebrow">Playfield notes</p><h2>Made for finding<br>something new.</h2></div><p>This is an original game-discovery catalog. The listings are sample entries, ready to be replaced with games you choose to feature. The page is built with local HTML, CSS, and a small local filter script—no external content or downloads.</p></div></section>
   </main>
-  <footer><div class="wrap">Fieldnotes · Written and shared with care</div></footer>
+  <footer class="wrap"><span>PLAYFIELD</span><span>Independent gaming directory</span></footer>
 </body>
 </html>
