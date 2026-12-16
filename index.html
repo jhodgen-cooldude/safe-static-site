@@ -5,22 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <title>Safe Static Site</title>
+  <meta name="description" content="A simple, independent blog for notes, ideas, and updates.">
+  <title>Fieldnotes — Notes &amp; ideas</title>
   <style>
-    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-    body { box-sizing: border-box; display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 2rem; background: #101827; color: #f3f6fb; }
-    main { width: min(100%, 42rem); padding: 2.5rem; border: 1px solid #334155; border-radius: 1rem; background: #172235; }
-    h1 { margin-top: 0; font-size: clamp(2rem, 7vw, 3.5rem); }
-    p { color: #cbd5e1; line-height: 1.7; }
-    .badge { display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: #123d36; color: #a7f3d0; font-size: .9rem; }
+    :root { color-scheme: light; font-family: Georgia, 'Times New Roman', serif; background: #f7f5ef; color: #242820; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    .wrap { width: min(100% - 2.5rem, 940px); margin-inline: auto; }
+    header { border-bottom: 1px solid #dcd9cf; }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
+    nav { display: flex; gap: 1.25rem; font: 500 .9rem system-ui, sans-serif; }
+    nav a { text-decoration: none; }
+    nav a:hover, a:hover { color: #61704e; }
+    .intro { padding: clamp(3rem, 8vw, 6rem) 0 3rem; max-width: 700px; }
+    .eyebrow { color: #687354; text-transform: uppercase; letter-spacing: .14em; font: 700 .72rem system-ui, sans-serif; }
+    h1 { margin: .7rem 0 1rem; font-size: clamp(2.6rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; font-weight: 500; }
+    .intro p { max-width: 570px; color: #5d6158; font-size: 1.16rem; line-height: 1.7; }
+    .content { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: clamp(2rem, 6vw, 5rem); padding: 2rem 0 5rem; border-top: 1px solid #dcd9cf; }
+    h2 { margin: 0 0 1.25rem; font-size: 1.1rem; font-weight: 500; }
+    .post { padding: 1.25rem 0 1.5rem; border-top: 1px solid #dcd9cf; }
+    .post:first-of-type { border-top: 0; padding-top: 0; }
+    .post time, .post-label { color: #687354; text-transform: uppercase; letter-spacing: .1em; font: 700 .69rem system-ui, sans-serif; }
+    .post h3 { margin: .5rem 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; font-weight: 500; }
+    .post p { margin: 0; color: #5d6158; font-size: 1rem; line-height: 1.65; }
+    aside { padding-left: 1.5rem; border-left: 1px solid #dcd9cf; }
+    aside p { color: #5d6158; font-size: .97rem; line-height: 1.7; }
+    .note { margin-top: 1.5rem; padding: 1rem; background: #eeece4; color: #5d6158; font: .85rem/1.6 system-ui, sans-serif; }
+    footer { border-top: 1px solid #dcd9cf; padding: 1.4rem 0 2.2rem; color: #77796f; font: .8rem system-ui, sans-serif; }
+    @media (max-width: 640px) { .content { grid-template-columns: 1fr; } aside { padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid #dcd9cf; } .topbar { align-items: flex-start; flex-direction: column; justify-content: center; padding: 1rem 0; } }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">Static page · no third-party scripts</span>
-    <h1>A simple, safer website</h1>
-    <p>This is an original starter page hosted as static HTML. It contains no executable downloads, external scripts, tracking pixels, or embedded third-party content.</p>
-    <p>Static hosting reduces the attack surface, but it cannot guarantee that every future change or linked resource is safe. Review updates before publishing them.</p>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#home">Fieldnotes</a>
+      <nav aria-label="Main navigation">
+        <a href="#writing">Writing</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="home" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">A small independent blog</div>
+      <h1 id="page-title">Notes from along the way.</h1>
+      <p>A home for thoughts, discoveries, and works in progress. Pull up a chair and stay a while.</p>
+    </section>
+    <div class="content">
+      <section id="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Recent writing</h2>
+        <article class="post">
+          <span class="post-label">First note</span>
+          <h3>Making room for the things that matter</h3>
+          <p>This is where your latest post begins. Share an idea, a project update, or something you have been thinking about lately.</p>
+        </article>
+        <article class="post">
+          <span class="post-label">From the notebook</span>
+          <h3>A place to collect small observations</h3>
+          <p>Use this space for short reflections and links worth keeping. Add your own writing whenever you are ready.</p>
+        </article>
+      </section>
+      <aside id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this journal</h2>
+        <p>Fieldnotes is a personal corner of the web for sharing ideas and keeping a record of what you are learning.</p>
+        <div class="note">Built as plain static HTML and CSS. No scripts, trackers, downloads, or third-party embeds.</div>
+      </aside>
+    </div>
   </main>
+  <footer><div class="wrap">Fieldnotes · Written and shared with care</div></footer>
 </body>
 </html>
